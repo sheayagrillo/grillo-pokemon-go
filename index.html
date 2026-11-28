@@ -178,6 +178,32 @@
       .more-row .more-name { font-size: 19px; font-weight: 800; line-height: 1.25; }
       .more-row .more-desc { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 2px; }
       .more-row .more-chev { flex: 0 0 auto; font-size: 28px; font-weight: 800; color: var(--muted); line-height: 1; }
+      /* ---------- News panel — home (Nov 28) ----------
+         The app opens here: the latest Pokémon GO announcements,
+         newest first. Headline + date chip + short fact lines,
+         written as news — what to DO today stays on Today. */
+      .news-list { display: grid; gap: 14px; margin-top: 14px; }
+      .news-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 16px 18px;
+      }
+      .news-top { display: flex; gap: 14px; align-items: flex-start; }
+      .news-spr { flex: 0 0 auto; width: 84px; text-align: center; }
+      .news-spr .ns-img { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 14px; background: radial-gradient(closest-side, rgba(134, 239, 172, 0.4), transparent 72%); }
+      .news-spr img { width: 76px; height: 76px; object-fit: contain; filter: brightness(1.14) saturate(1.18) drop-shadow(0 5px 8px rgba(20, 35, 55, 0.16)); }
+      .news-spr .ns-name { display: block; font-size: 12.5px; font-weight: 800; margin-top: 3px; line-height: 1.25; }
+      .news-main { flex: 1 1 auto; min-width: 0; }
+      .news-title { font-size: 18.5px; font-weight: 800; line-height: 1.3; margin: 1px 0 0; }
+      .news-date { display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--green-bg); color: var(--green-deep); }
+      .news-facts { margin: 11px 0 0; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.5; }
+      .news-facts li { margin: 5px 0; }
+      .news-facts b { font-weight: 800; color: var(--green-deep); }
+      .news-mons { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+      .news-mon { width: 84px; text-align: center; }
+      .news-mon .ns-img { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 14px; background: radial-gradient(closest-side, rgba(134, 239, 172, 0.4), transparent 72%); }
+      .news-mon img { width: 76px; height: 76px; object-fit: contain; filter: brightness(1.14) saturate(1.18) drop-shadow(0 5px 8px rgba(20, 35, 55, 0.16)); }
+      .news-mon .ns-name { display: block; font-size: 12.5px; font-weight: 800; margin-top: 3px; line-height: 1.25; }
+
       /* Type chips (readability fix, Nov 20): the SV type banner already
          carries symbol + name together — render it at readable height as
          a chip, never squeezed into a square or stacked above its word. */
@@ -800,13 +826,151 @@
 
     <nav class="tabbar" role="tablist" aria-label="Sections">
       <div class="tabbar-in">
-        <button type="button" class="tab" id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" data-tab="today">Today</button>
+        <button type="button" class="tab" id="tab-news" role="tab" aria-selected="true" aria-controls="panel-news" data-tab="news">News</button>
+        <button type="button" class="tab" id="tab-today" role="tab" aria-selected="false" aria-controls="panel-today" data-tab="today">Today</button>
         <button type="button" class="tab" id="tab-raids" role="tab" aria-selected="false" aria-controls="panel-raids" data-tab="raids">Raids</button>
         <button type="button" class="tab" id="tab-pvp" role="tab" aria-selected="false" aria-controls="panel-pvp" data-tab="pvp">PvP</button>
         <button type="button" class="tab" id="tab-more" role="tab" aria-selected="false" aria-controls="panel-more" data-tab="more">More</button>
       </div>
     </nav>
-    <div class="tab-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="tab-panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news">
+    <div class="wrap">
+      <!-- ============ NEWS — home panel (Nov 28) ============
+           The latest Pokémon GO announcements, newest first, written
+           as news: headline + date chip + fact lines. What the family
+           can PLAY today lives on Today / Raids / Upcoming — this
+           panel never duplicates the day's plan. -->
+      <section aria-label="Pokémon GO news">
+        <div class="sec-head"><h2>Pok&eacute;mon GO News</h2><span class="sub">Updated Sat Nov 28</span></div>
+        <p class="sec-note">The latest announcements from Pok&eacute;mon GO &mdash; newest first. What the family can play today is on the Today tab.</p>
+        <div class="news-list">
+
+          <article class="news-card">
+            <div class="news-top">
+              <span class="news-spr"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10211.png" alt="Gigantamax Inteleon"></span><span class="ns-name">Gigantamax Inteleon</span></span>
+              <div class="news-main">
+                <h3 class="news-title">Gigantamax Inteleon Max Battle Day announced</h3>
+                <span class="news-date">Announced Nov 26 &middot; Sat Dec 5, 2&ndash;5 PM</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>Gigantamax Inteleon headlines a Max Battle Day on <b>Saturday, December 5</b>, from 2:00 to 5:00 PM local time &mdash; and Shiny Inteleon can be encountered for the first time.</li>
+              <li>During the event, all Power Spots host Gigantamax Battles, Power Spots refresh more often, and extra Power Spots switch on.</li>
+              <li>The Max Particle collection limit rises to <b>1,600</b> for the event.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <span class="news-spr"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/771.png" alt="Pyukumuku"></span><span class="ns-name">Pyukumuku</span></span>
+              <div class="news-main">
+                <h3 class="news-title">Tropical Paradise event opens the new season</h3>
+                <span class="news-date">Announced Nov 25 &middot; Tue Dec 1 &ndash; Mon Dec 7</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li><b>Pyukumuku makes its Pok&eacute;mon GO debut</b> &mdash; Shiny Pyukumuku can be encountered too. It appears in 3-star raids during the event.</li>
+              <li>Mega Slowbro gains <b>Chilling Water+</b> as its Super Max Move, and the event bonus is 2&times; Raid XP.</li>
+              <li>Wild spawns lean beachy: Slowpoke, Shellder, Wingull, Slakoth, and Snorlax &mdash; with Hoppip, Lotad, Shroomish, and Alolan Exeggutor joining from Dec 4.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <span class="news-spr"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/352.png" alt="Kecleon"></span><span class="ns-name">Kecleon</span></span>
+              <div class="news-main">
+                <h3 class="news-title">Pok&eacute;mon Champions Celebration Event dated</h3>
+                <span class="news-date">Announced Nov 25 &middot; Tue Dec 8 &ndash; Mon Dec 14</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>The event runs <b>Tuesday, December 8</b>, 10:00 AM to <b>Monday, December 14</b>, 8:00 PM local time.</li>
+              <li>Kecleon shows up more often at Pok&eacute;Stops during the event.</li>
+              <li>Rewards include encounters with event-themed Pok&eacute;mon, Golden Razz Berries, and Silver Pinap Berries.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <div class="news-main">
+                <h3 class="news-title">December raid lineup revealed</h3>
+                <span class="news-date">Announced Nov 24 &middot; December rotation</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>5-star raids: <b>Regidrago</b> Dec 2&ndash;8, <b>Ho-Oh</b> Dec 16&ndash;22, and <b>Lugia</b> Dec 23&ndash;29. The 5-star boss for Dec 9&ndash;15 has not been named yet.</li>
+              <li>From Dec 30 to Jan 5, the Therian Formes of Tornadus, Thundurus, and Landorus take over 5-star raids.</li>
+              <li>Mega raids rotate alongside: Mega Slowbro, Mega Gengar, Mega Skarmory, Mega Glalie, and Mega Falinks. Shadow Dialga appears in Shadow Raids.</li>
+            </ul>
+            <div class="news-mons">
+              <span class="news-mon"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/895.png" alt="Regidrago"></span><span class="ns-name">Regidrago</span></span>
+              <span class="news-mon"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/250.png" alt="Ho-Oh"></span><span class="ns-name">Ho-Oh</span></span>
+              <span class="news-mon"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia"></span><span class="ns-name">Lugia</span></span>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <span class="news-spr"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/646.png" alt="Kyurem"></span><span class="ns-name">Kyurem</span></span>
+              <div class="news-main">
+                <h3 class="news-title">GO Pass: December announced</h3>
+                <span class="news-date">Announced Nov 24 &middot; Dec 1 &ndash; Jan 5</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>GO Pass: December runs from <b>Tuesday, December 1</b>, 10:00 AM to <b>Tuesday, January 5</b>, 10:00 AM local time.</li>
+              <li>This season&rsquo;s GO Pass encounters feature Reshiram, Zekrom, and Kyurem.</li>
+              <li>Rank bonuses include higher Gift limits at Rank 25, 2&times; Daily Adventure Incense duration at Rank 50, and increased XP and Stardust from Eggs at Rank 75.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <span class="news-spr"><span class="ns-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/746.png" alt="Wishiwashi"></span><span class="ns-name">Wishiwashi</span></span>
+              <div class="news-main">
+                <h3 class="news-title">New season: Daydream Destinations</h3>
+                <span class="news-date">Announced Nov 24 &middot; Starts Tue Dec 1</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>The new season runs <b>December 1 to March 1, 2027</b>, with the Alola region in the spotlight.</li>
+              <li>Mega Froslass and Mega Drampa each get a Raid Day this season, and two new Minior forms debut during Minior Showers: Geminids, Dec 11&ndash;16.</li>
+              <li>Pok&eacute;mon GO Tour: Alola is announced for Feb 19&ndash;21, 2027 in Los Angeles and Kaohsiung &mdash; in-person, announcement only &mdash; with a global version Feb 27&ndash;28. Community Day dates: Dec 12&ndash;13, Jan 2 (Classic), Jan 16, Feb 6.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <div class="news-main">
+                <h3 class="news-title">Paid gifting coming to the in-game shop</h3>
+                <span class="news-date">Announced Nov 24 &middot; Trial regions only</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>Paid gifting is on its way to the in-game shop: trainers will be able to send paid gifts, up to 20 per day.</li>
+              <li>It starts as a trial in Australia, Germany, South Korea, Mexico, and France &mdash; it is not live in the United States.</li>
+            </ul>
+          </article>
+
+          <article class="news-card">
+            <div class="news-top">
+              <div class="news-main">
+                <h3 class="news-title">GO Battle League: Daydream Destinations update</h3>
+                <span class="news-date">Announced Nov 24 &middot; New season Dec 1</span>
+              </div>
+            </div>
+            <ul class="news-facts">
+              <li>The GO Battle League season turns over on <b>December 1</b>: ranks reset, and end-of-season rewards wait on the Battle screen.</li>
+              <li>A new Daily Discovery, GO Battle Thursday, offers up to 4&times; Stardust from win rewards.</li>
+              <li>Cups this season include the Holiday Cup, the Love Cup, and the 2027 Europe International Championships Cup.</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+    </div>
+    </div>
+    <div class="tab-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today" hidden>
     <header class="banner">
       <div class="banner-in">
         <img class="ball" src="ball.png" alt="Grillo Ball" />
@@ -2439,21 +2603,24 @@
     </script>
     <script>
       /* ================= TABS =================
-         Four doors in the tab bar: Today | Raids | PvP | More. The More
-         panel links onward to Upcoming, Poké Prep, Trade Board, Vivillon
-         and Search Strings. All nine panels stay in the DOM (display:none
-         when inactive) so the Trade Board, party builder, PvP builders,
-         Vivillon, search strings, and RAID HOURS scripts keep working.
-         Deep links (#upcoming, #tradeboard, ...) still land on the right
-         panel, with the More door highlighted. Today is the default. */
+         Five doors in the tab bar: News | Today | Raids | PvP | More.
+         News is the home panel — the app opens on it (Sheaya's call,
+         Nov 28: Brandon and Donovan browse the news; the plan lives
+         one tap away on Today). The More panel links onward to
+         Upcoming, Poké Prep, Trade Board, Vivillon and Search
+         Strings. All ten panels stay in the DOM (display:none when
+         inactive) so the Trade Board, party builder, PvP builders,
+         Vivillon, search strings, and RAID HOURS scripts keep
+         working. Deep links (#upcoming, #tradeboard, ...) still land
+         on the right panel, with the More door highlighted. */
       (function () {
-        var TABS = ["today", "raids", "pvp", "more", "upcoming", "pokeprep", "tradeboard", "vivillon", "searchstrings"];
-        var DOORS = ["today", "raids", "pvp", "more"];
-        var DOOR = { today: "today", raids: "raids", pvp: "pvp", more: "more",
+        var TABS = ["news", "today", "raids", "pvp", "more", "upcoming", "pokeprep", "tradeboard", "vivillon", "searchstrings"];
+        var DOORS = ["news", "today", "raids", "pvp", "more"];
+        var DOOR = { news: "news", today: "today", raids: "raids", pvp: "pvp", more: "more",
                      upcoming: "more", pokeprep: "more", tradeboard: "more",
                      vivillon: "more", searchstrings: "more" };
         function showTab(name) {
-          if (TABS.indexOf(name) === -1) name = "today";
+          if (TABS.indexOf(name) === -1) name = "news";
           TABS.forEach(function (t) {
             var panel = document.getElementById("panel-" + t);
             if (panel) panel.hidden = (t !== name);
@@ -2474,7 +2641,7 @@
         window.addEventListener("hashchange", function () {
           showTab(window.location.hash.replace("#", ""));
         });
-        showTab(window.location.hash.replace("#", "") || "today");
+        showTab(window.location.hash.replace("#", "") || "news");
       })();
     </script>
   </body>
