@@ -1299,7 +1299,7 @@
         <div class="more-list">
           <a class="more-row" href="#upcoming">
             <span class="more-ic" aria-hidden="true">📅</span>
-            <span class="more-txt"><span class="more-name">Upcoming</span><span class="more-desc">What&rsquo;s coming &middot; Nov 24&ndash;30</span></span>
+            <span class="more-txt"><span class="more-name">Upcoming</span><span class="more-desc">What&rsquo;s coming &middot; Dec 2&ndash;8</span></span>
             <span class="more-chev" aria-hidden="true">&rsaquo;</span>
           </a>
           <a class="more-row" href="#pokeprep">
@@ -1375,7 +1375,7 @@
           </article>
           <article class="feed-item">
             <button type="button" class="feed-head" aria-expanded="false">
-              <span class="spr"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/818.png" alt="Gigantamax Inteleon" /></span>
+              <span class="spr"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10211.png" alt="Gigantamax Inteleon" /></span>
               <span class="t-main">
                 <span class="t-name ellipsis" style="display:block">Gigantamax Inteleon Max Battle Day</span>
                 <span class="t-fact">Sat Dec 5 &middot; 2&ndash;5 PM</span>
@@ -2539,12 +2539,9 @@
           var day = new Date().getDay();
           var rh = document.getElementById("raid-hour");
           var bosses = rh ? (rh.getAttribute("data-bosses") || "") : "";
-          var nowD = new Date();
-          if (nowD.getFullYear() === 2026 && nowD.getMonth() === 10 && nowD.getDate() === 26) {
-            t.innerHTML = "Spotlight Hour &middot; <b>6:00&ndash;7:00 PM</b> &middot; Noibat";
-          } else if (day === 3) {
+          if (day === 3) {
             t.innerHTML = "Raid Hour &middot; <b>6:00&ndash;7:00 PM</b>" + (bosses ? " &middot; " + bosses : "");
-          } else if (day === 2) {
+          } else if (day === 4) {
             t.textContent = "Spotlight Hour \u00b7 6:00\u20137:00 PM \u2014 see Upcoming for tonight's Pok\u00e9mon.";
           } else {
             t.textContent = "No evening event tonight. Next Raid Hour is Wednesday, 6:00\u20137:00 PM.";
