@@ -2531,23 +2531,63 @@
     </script>
     <script>
       /* ================= TODAY PANEL =================
-         Fills the Tonight line from the same facts the Raid Hour banner
-         uses (the bosses come from #raid-hour's data-bosses attribute),
-         and reveals the Saturday play-day block on Saturdays. */
+         Fills the Tonight line from the day's own facts: Raid Hour
+         bosses come from #raid-hour's data-bosses; the Spotlight Hour
+         Pokémon and bonus are read from the "Live today" Spotlight
+         row, so the line always names tonight's Pokémon instead of
+         pointing elsewhere. The line is time-aware: during the
+         6–7 PM hour it says the event is ON, after 7 PM it says the
+         event ended — it never advertises a finished event. Also
+         reveals the Saturday play-day block on Saturdays. */
       (function () {
         var t = document.getElementById("tonight-text");
-        if (t) {
-          var day = new Date().getDay();
+        function spotlight() {
+          var rows = document.querySelectorAll(".live-row");
+          for (var i = 0; i < rows.length; i++) {
+            var n = rows[i].querySelector(".live-name");
+            if (n && n.textContent.indexOf("Spotlight Hour") === 0) {
+              var name = n.textContent.replace(/^Spotlight Hour\s*—\s*/, "").trim();
+              var f = rows[i].querySelector(".live-fact");
+              var bonus = "";
+              if (f) {
+                var parts = f.textContent.split("·");
+                if (parts.length > 1) bonus = parts.slice(1).join("·").trim();
+              }
+              return { name: name, bonus: bonus };
+            }
+          }
+          return null;
+        }
+        function updateTonight() {
+          if (!t) return;
+          var now = new Date();
+          var day = now.getDay();
+          var h = now.getHours();
           var rh = document.getElementById("raid-hour");
           var bosses = rh ? (rh.getAttribute("data-bosses") || "") : "";
-          if (day === 3) {
+          if (day === 3 && h < 18) {
             t.innerHTML = "Raid Hour &middot; <b>6:00&ndash;7:00 PM</b>" + (bosses ? " &middot; " + bosses : "");
+          } else if (day === 3 && h < 19) {
+            t.innerHTML = "Raid Hour is <b>ON now</b> &middot; until 7:00 PM" + (bosses ? " &middot; " + bosses : "");
+          } else if (day === 3) {
+            t.textContent = "Raid Hour ended at 7:00 PM tonight.";
           } else if (day === 4) {
-            t.textContent = "Spotlight Hour \u00b7 6:00\u20137:00 PM \u2014 see Upcoming for tonight's Pok\u00e9mon.";
+            var s = spotlight();
+            var label = s && s.name ? " &middot; " + s.name : "";
+            var bonus = s && s.bonus ? " &middot; " + s.bonus : "";
+            if (h < 18) {
+              t.innerHTML = "Spotlight Hour" + label + " &middot; <b>6:00&ndash;7:00 PM</b>" + bonus;
+            } else if (h < 19) {
+              t.innerHTML = "Spotlight Hour is <b>ON now</b>" + label + " &middot; until 7:00 PM" + bonus;
+            } else {
+              t.textContent = "Spotlight Hour ended at 7:00 PM tonight. Next Raid Hour is Wednesday, 6:00\u20137:00 PM.";
+            }
           } else {
             t.textContent = "No evening event tonight. Next Raid Hour is Wednesday, 6:00\u20137:00 PM.";
           }
         }
+        updateTonight();
+        setInterval(updateTonight, 60000);
         var pd = document.getElementById("playday");
         if (pd && new Date().getDay() === 6) pd.hidden = false;
       })();
