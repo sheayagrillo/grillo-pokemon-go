@@ -339,6 +339,9 @@
       .pvp-pool .poke-tile .pt-img { width: var(--poke-box); max-width: 100%; }
       .poke-tiles.budget.pvp-pool .poke-tile .pt-img { width: var(--poke-box); height: var(--poke-box); }
       .poke-tiles.budget.pvp-pool .poke-tile img { width: var(--poke-art); height: var(--poke-art); }
+      /* PvP pool layout: two rows of three — PARTY row on top, SWAP row below (her call, Dec 6, 2026).
+         Scoped to .pvp-pool only; the shared .pt-row elsewhere (raid counters etc.) stays 2-up. */
+      .pvp-pool .pt-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
       .pt-moves { display: block; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--muted); margin-top: 2px; overflow-wrap: break-word; }
       .poke-tiles.budget .pt-moves { font-size: 11.5px; }
       .pt-flag { display: inline-block; margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.3; padding: 2px 6px; border-radius: 999px; background: #f59e0b; color: #201304; }
