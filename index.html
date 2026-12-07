@@ -105,15 +105,6 @@
       .why-card.open .why-head .chev { transform: rotate(180deg); }
       .why-body { padding: 0 16px 14px; }
       .why-body[hidden] { display: none; }
-      .guide-btn { display: block; width: 100%; font-family: inherit; font-size: 17px; font-weight: 800; color: #fff; background: var(--grad); border: 0; border-radius: 999px; padding: 15px 20px; margin: 6px 0 16px; cursor: pointer; box-shadow: var(--shadow); }
-      .guide-btn:active { transform: scale(0.98); }
-      .guide-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 6px; box-shadow: var(--shadow); margin: 0 0 16px; }
-      .guide-panel[hidden] { display: none; }
-      .guide-panel h3 { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
-      .guide-panel .g-intro { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 6px; line-height: 1.5; }
-      .guide-item { padding: 12px 0; border-top: 1px solid var(--line); }
-      .guide-item p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; font-weight: 600; }
-      .guide-item p:first-child { margin-top: 0; font-size: 16.5px; font-weight: 800; }
 
       /* ---------- Section heads ---------- */
       .sec-head { display: flex; align-items: center; gap: 10px; margin: 34px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -168,6 +159,10 @@
       .live-row .live-dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
       .live-row .live-name { font-weight: 800; font-size: 15.5px; }
       .live-row .live-fact { color: var(--muted); font-weight: 600; font-size: 14px; margin-left: auto; text-align: right; }
+      .live-row .live-spr { flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; }
+      .live-row .live-spr img { width: 36px; height: 36px; object-fit: contain; filter: brightness(1.14) saturate(1.18) drop-shadow(0 3px 5px rgba(20, 35, 55, 0.16)); }
+      .sd-ic { display: inline-block; width: 16px; height: 18px; background: url("data:image/png;base64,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") center / contain no-repeat; vertical-align: -4px; }
+      .item-ic { height: 18px; width: auto; vertical-align: -5px; }
       .playday { background: var(--green-bg); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 18px 0 0; box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.5; }
       .playday[hidden] { display: none; }
       .playday p { margin: 0; }
@@ -836,16 +831,17 @@
 
     <nav class="tabbar" role="tablist" aria-label="Sections">
       <div class="tabbar-in">
-        <button type="button" class="tab" id="tab-news" role="tab" aria-selected="true" aria-controls="panel-news" data-tab="news">News</button>
-        <button type="button" class="tab" id="tab-today" role="tab" aria-selected="false" aria-controls="panel-today" data-tab="today">Today</button>
+        <button type="button" class="tab" id="tab-news" role="tab" aria-selected="false" aria-controls="panel-news" data-tab="news">News</button>
+        <button type="button" class="tab" id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" data-tab="today">Today</button>
         <button type="button" class="tab" id="tab-raids" role="tab" aria-selected="false" aria-controls="panel-raids" data-tab="raids">Raids</button>
         <button type="button" class="tab" id="tab-pvp" role="tab" aria-selected="false" aria-controls="panel-pvp" data-tab="pvp">PvP</button>
         <button type="button" class="tab" id="tab-more" role="tab" aria-selected="false" aria-controls="panel-more" data-tab="more">More</button>
       </div>
     </nav>
-    <div class="tab-panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news">
+    <div class="tab-panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
     <div class="wrap">
-      <!-- ============ NEWS — home panel (Nov 28) ============
+      <!-- ============ NEWS — announcements panel (Nov 28; Today
+           became the home panel Dec 6, 2026) ============
            The latest Pokémon GO announcements, newest first, written
            as news: headline + date chip + fact lines. What the family
            can PLAY today lives on Today / Raids / Upcoming — this
@@ -903,7 +899,7 @@
               </div>
             </div>
             <ul class="news-facts">
-              <li>Bonuses during the 2&ndash;5 PM windows: <b>2&times; catch XP, 2&times; catch Stardust, 2&times; catch Candy</b>, 2&times; Candy XL chance, 1/2 Egg hatch distance, 3-hour Incense, 1-hour Lures, 2 Special Trades a day, and trades at half Stardust.</li>
+              <li>Bonuses during the 2&ndash;5 PM windows: <b>2&times; catch XP, 2&times; catch <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust, 2&times; catch Candy</b>, 2&times; Candy XL chance, 1/2 Egg hatch distance, 3-hour Incense, 1-hour Lures, 2 Special Trades a day, and trades at half <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust.</li>
               <li>Evolving the featured Pok&eacute;mon from <b>Saturday 9 AM to Sunday 9 PM</b> gives them their featured attacks &mdash; and during the event, Bisharp evolves into Kingambit after just <b>one</b> Dark- or Steel-type raid as your buddy, instead of the usual 15.</li>
             </ul>
           </article>
@@ -1045,7 +1041,7 @@
             </div>
             <ul class="news-facts">
               <li>The GO Battle League season turns over on <b>December 1</b>: ranks reset, and end-of-season rewards wait on the Battle screen.</li>
-              <li>A new Daily Discovery, GO Battle Thursday, offers up to 4&times; Stardust from win rewards.</li>
+              <li>A new Daily Discovery, GO Battle Thursday, offers up to 4&times; <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust from win rewards.</li>
               <li>Cups this season include the Holiday Cup, the Love Cup, and the 2027 Europe International Championships Cup.</li>
             </ul>
           </article>
@@ -1054,7 +1050,7 @@
       </section>
     </div>
     </div>
-    <div class="tab-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today" hidden>
+    <div class="tab-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
     <header class="banner">
       <div class="banner-in">
         <img class="ball" src="ball.png" alt="Grillo Ball" />
@@ -1091,12 +1087,15 @@
         </a>
       </div>
 
-      <!-- ============ LIVE TODAY — mirrors the Upcoming items active today ============ -->
-      <div class="sec-head"><h2>Live today</h2><span class="sub">Mon Dec 7</span></div>
+      <!-- ============ LIVE TODAY — mirrors the Upcoming items active today.
+           Rows run in TIME ORDER: next ending first (Tropical Paradise
+           ends tonight 8 PM, then Max Monday ends tonight 9 PM, then the
+           Battle League rotation through Tue Dec 8). The raids themselves
+           are the mini cards directly above — no duplicate row here. ============ -->
+      <div class="sec-head"><h2>Live today</h2><span class="sub">Mon Dec 7 &middot; in time order</span></div>
       <div class="live-list">
-        <a class="live-row" href="#upcoming"><span class="live-dot" aria-hidden="true"></span><span class="live-name">Max Monday &mdash; Dynamax Deino</span><span class="live-fact">Today 6 AM&ndash;9 PM &middot; Deino stays in Max Battles all week</span></a>
-        <a class="live-row" href="#raids"><span class="live-dot" aria-hidden="true"></span><span class="live-name">Regidrago + Mega Slowbro raids</span><span class="live-fact">Live now &middot; through Tue Dec 8</span></a>
-        <a class="live-row" href="#upcoming"><span class="live-dot" aria-hidden="true"></span><span class="live-name">Tropical Paradise</span><span class="live-fact">Ends tonight 8 PM &middot; claim GO Pass rewards by Wed Dec 9, 8 PM</span></a>
+        <a class="live-row" href="#upcoming"><span class="live-spr"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/771.png" alt="Pyukumuku"></span><span class="live-name">Tropical Paradise</span><span class="live-fact">Ends tonight 8 PM &middot; claim GO Pass rewards by Wed Dec 9, 8 PM</span></a>
+        <a class="live-row" href="#upcoming"><span class="live-spr"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/633.png" alt="Deino"></span><span class="live-name">Max Monday &mdash; Dynamax Deino</span><span class="live-fact">Today 6 AM&ndash;9 PM &middot; Deino stays in Max Battles all week</span></a>
         <a class="live-row" href="#pvp"><span class="live-dot" aria-hidden="true"></span><span class="live-name">GO Battle League: Daydream Destinations</span><span class="live-fact">Live now &middot; Mega Editions through Tue Dec 8</span></a>
       </div>
 
@@ -1109,57 +1108,6 @@
     <div class="tab-panel" id="panel-raids" role="tabpanel" aria-labelledby="tab-raids" hidden>
     <div class="wrap">
       <h1 class="headline">What&rsquo;s going on in Pok&eacute;mon today?</h1>
-
-      <!-- ============ BEGINNER GUIDE ============ -->
-      <button type="button" class="guide-btn" id="guide-btn" aria-expanded="false" aria-controls="guide-panel">📖 Beginner Guide — how to play every day ▼</button>
-      <div class="guide-panel" id="guide-panel" hidden>
-        <h3>How to play every day</h3>
-        <p class="g-intro">The daily basics, in plain words. Do these every day and you stay ahead without grinding.</p>
-        <div class="guide-item">
-          <p>🎣 First catch + first spin</p>
-          <p>Catch one Pok&eacute;mon and spin one Pok&eacute;Stop (or Gym) every day. You get bonus XP, Stardust, and items. Do it 7 days in a row and day 7 pays out big — extra XP and Stardust, a pile of items, and an evolution item from the spin streak. Resets at midnight.</p>
-        </div>
-        <div class="guide-item">
-          <p>🎟️ Free Raid Pass</p>
-          <p>Spin the Photo Disc at any Gym once a day and you get a free orange Raid Pass. You can only hold one at a time, so use it before you spin for another one. It only works for in-person raids — save it for a raid you actually want.</p>
-        </div>
-        <div class="guide-item">
-          <p>🎁 Send + open gifts</p>
-          <p>Spin Pok&eacute;Stops and Gyms to collect gifts, then send them to friends. Open up to 30 gifts a day from friends. Gifts hold Pok&eacute; Balls, potions, berries, Stardust, and sometimes a 7 km egg. Sending and opening gifts builds friendship — better friends mean cheaper trades, extra balls in raids, and big XP.</p>
-        </div>
-        <div class="guide-item">
-          <p>🐾 Feed your buddy</p>
-          <p>Give your buddy berries so it walks with you. Walking with your buddy earns candy for that Pok&eacute;mon — that is how Teddiursa candy adds up for Ursaluna.</p>
-        </div>
-        <div class="guide-item">
-          <p>✨ Max Particles</p>
-          <p>Power Spots are the purple glowing spots on the map. Tap one to collect 100 particles (120 the first time you visit a new one). Walk 2 km and claim 300 more from the Power Spot tab in the Nearby screen. Up to 800 a day, hold up to 1,500. Full how-to is in Pok&eacute; Prep below.</p>
-        </div>
-        <div class="guide-item">
-          <p>🌿 Daily Incense</p>
-          <p>You get a free 15-minute Adventure Incense every day. Turn it on when you are walking and Pok&eacute;mon will come to you.</p>
-        </div>
-        <div class="guide-item">
-          <p>🍍 Pinap berries</p>
-          <p>Feed a Pinap berry to a Pok&eacute;mon before you catch it and you get double candy. Save Pinaps for Community Days and Spotlight Hours, when candy matters most.</p>
-        </div>
-        <div class="guide-item">
-          <p>🍇 Team gym berries</p>
-          <p>Feed berries to your own team&rsquo;s Pok&eacute;mon in a Gym to earn Stardust (and sometimes a candy).</p>
-        </div>
-        <div class="guide-item">
-          <p>🔵 Plus+</p>
-          <p>If you have a Pok&eacute;mon GO Plus+, let it catch and spin for you while you are out — it plays passively so you do not have to stare at your phone.</p>
-        </div>
-        <div class="guide-item">
-          <p>🕐 Around your day</p>
-          <p><b>Morning:</b> first catch + first spin. <b>Out and about:</b> spin a Gym for the free Raid Pass, tap any purple Power Spots you pass. <b>Evening:</b> send and open gifts. <b>Bedtime:</b> clean out your bag so there is room for tomorrow.</p>
-        </div>
-        <div class="guide-item">
-          <p>&#127880; TMs — change a Pok&eacute;mon&rsquo;s moves</p>
-          <p>A <b>Fast TM</b> changes the fast move (the quick tap attack). A <b>Charged TM</b> changes the charged move (the big attack). Use one when a Pok&eacute;mon has the wrong move for the battle — each raid counter shows its best moves right under its name in the Raids section above, labeled Fast and Charged so you know which TM to use. You get TMs from raids, research, and the shop. Don&rsquo;t spend them on Pok&eacute;mon you won&rsquo;t battle with. Some moves can&rsquo;t be learned with a regular TM at all (they need an Elite TM) — if a counter&rsquo;s best move won&rsquo;t appear, use the next-best move of the same type.</p>
-        </div>
-      </div>
 
       <!-- ============ TODAY — STACKED ============ -->
       <!-- (The Raid Hour banner moved to the Today panel in the nav rebuild.) -->
@@ -1477,7 +1425,7 @@
               <span class="chev" aria-hidden="true">&#9660;</span>
             </button>
             <div class="feed-body" hidden>
-              <p>Tue Dec 8, 10 AM &ndash; Mon Dec 14, 8 PM local. Event Pok&eacute;mon can carry a Special Background, and Kecleon shows up at Pok&eacute;Stops more often.</p><ul><li>Wild: Charmander, Starly, Grookey &mdash; and rarely Absol and Gible.</li><li>1-star raids: Bagon, Litten, Frigibax. 3-star raids: Raichu, Garchomp, Rillaboom.</li><li>Field Research offers Rare Candy and event stickers.</li><li>Free event GO Pass: 7&times; GO Transporter Energy at Rank 1; 2&times; catch Candy at Rank 10 (does not stack with Community Day); +3,000 XP per raid at Rank 20. Deluxe pass ($4.99) adds up to 2 free Raid Passes a day.</li><li>GO Battle League switches Tuesday: Great League &mdash; Mega Edition and the Mountain Cup (Rock, Ground, Ice, and Steel types). The 4&times; Stardust from battle wins ends.</li></ul>
+              <p>Tue Dec 8, 10 AM &ndash; Mon Dec 14, 8 PM local. Event Pok&eacute;mon can carry a Special Background, and Kecleon shows up at Pok&eacute;Stops more often.</p><ul><li>Wild: Charmander, Starly, Grookey &mdash; and rarely Absol and Gible.</li><li>1-star raids: Bagon, Litten, Frigibax. 3-star raids: Raichu, Garchomp, Rillaboom.</li><li>Field Research offers Rare Candy and event stickers.</li><li>Free event GO Pass: 7&times; GO Transporter Energy at Rank 1; 2&times; catch Candy at Rank 10 (does not stack with Community Day); +3,000 XP per raid at Rank 20. Deluxe pass ($4.99) adds up to 2 free Raid Passes a day.</li><li>GO Battle League switches Tuesday: Great League &mdash; Mega Edition and the Mountain Cup (Rock, Ground, Ice, and Steel types). The 4&times; <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust from battle wins ends.</li></ul>
             </div>
           </article>
           <article class="feed-item">
@@ -1503,7 +1451,7 @@
               <span class="chev" aria-hidden="true">&#9660;</span>
             </button>
             <div class="feed-body" hidden>
-              <p>Thu Dec 10, 6&ndash;7 PM local. Starly is everywhere for the hour, and every catch pays <b>2&times; catch Stardust</b>.</p><ul><li>Thursday is also GO Battle Thursday: 10 battle sets instead of the usual 5, with up to 4&times; Stardust from wins.</li></ul>
+              <p>Thu Dec 10, 6&ndash;7 PM local. Starly is everywhere for the hour, and every catch pays <b>2&times; catch <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust</b>.</p><ul><li>Thursday is also GO Battle Thursday: 10 battle sets instead of the usual 5, with up to 4&times; <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust from wins.</li></ul>
             </div>
           </article>
           <article class="feed-item">
@@ -1516,7 +1464,7 @@
               <span class="chev" aria-hidden="true">&#9660;</span>
             </button>
             <div class="feed-body" hidden>
-              <p>Fri Dec 11 &ndash; Wed Dec 16 local. Minior appears more often every evening, 5&ndash;9 PM, and each Minior catch pays <b>1,000 Stardust</b>.</p><ul><li>New Minior forms debut during this shower (the Geminids shower).</li></ul>
+              <p>Fri Dec 11 &ndash; Wed Dec 16 local. Minior appears more often every evening, 5&ndash;9 PM, and each Minior catch pays <b>1,000 <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust</b>.</p><ul><li>New Minior forms debut during this shower (the Geminids shower).</li></ul>
             </div>
           </article>
           <article class="feed-item">
@@ -1566,7 +1514,7 @@
                   <span class="poke-tile"><span class="pt-img"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/633.png" alt="Deino"></span><span class="pt-name">Deino</span><span class="pt-flag">Rare spawn</span></span>
                 </div>
               </div>
-              <ul><li>Bonuses (2&ndash;5 PM): 2&times; catch XP, 2&times; catch Stardust, 2&times; catch Candy, 2&times; Candy XL chance, 1/2 Egg hatch distance, Incense lasts 3 hours, Lures last 1 hour, 2 Special Trades per day, trades cost 1/2 Stardust.</li></ul>
+              <ul><li>Bonuses (2&ndash;5 PM): 2&times; catch XP, 2&times; catch <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust, 2&times; catch Candy, 2&times; Candy XL chance, 1/2 Egg hatch distance, Incense lasts 3 hours, Lures last 1 hour, 2 Special Trades per day, trades cost 1/2 <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust.</li></ul>
               <div class="poke-tiles">
                 <p class="pt-label">Evolve in the window &mdash; Sat 9 AM to Sun 9 PM &mdash; to learn the featured attack</p>
                 <div class="pt-row">
@@ -1646,7 +1594,7 @@
 
         <div class="prep-card">
           <h3 class="ellipsis">December Community Day</h3>
-          <p class="prep-dates">Sat Dec 12 &ndash; Sun Dec 13 &middot; 2&ndash;5 PM &middot; Wickham Park both days &middot; Paw &amp; Oma&rsquo;s party Sat 6 PM</p>
+          <p class="prep-dates">Sat Dec 12 &ndash; Sun Dec 13 &middot; 2&ndash;5 PM &middot; Wickham Park both days &middot; crowd window 2:00&ndash;5:00 PM &middot; Paw &amp; Oma&rsquo;s party Sat 6 PM</p>
           <div class="poke-tiles">
             <p class="pt-label">Saturday &mdash; featured spawns</p>
             <div class="pt-row">
@@ -1688,7 +1636,7 @@
             <li class="prep-row"><span class="prep-ic"><img src="https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Items/Item_1301.png" alt="Candy"></span><span class="prep-tx"><b>Pinap the featured catches.</b> Catch Candy is doubled during the 2&ndash;5 PM windows, and a Pinap Berry doubles it again. Pinaps come from opening Gifts and spinning Pok&eacute;Stops &mdash; stock up during the week.</span></li>
             <li class="prep-row"><span class="prep-ic"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/625.png" alt="Bisharp"></span><span class="prep-tx"><b>Kingambit shortcut:</b> set Bisharp as your buddy and win one Dark- or Steel-type raid during the weekend &mdash; Bisharp can then evolve into Kingambit, instead of the usual 15 raids. Evolve it inside the window so it learns Kowtow Cleave.</span></li>
             <li class="prep-row"><span class="prep-ic"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/959.png" alt="Tinkaton"></span><span class="prep-tx"><b>Evolve inside the window &mdash; Sat 9 AM to Sun 9 PM.</b> Featured evolutions learn their featured attacks only in the window &mdash; Tinkaton learns Gigaton Hammer, and all 14 evolve targets are pictured with their attacks in Upcoming. Pick your best ones before the weekend.</span></li>
-            <li class="prep-row"><span class="prep-ic pair"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10246.png" alt="Origin Palkia"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10245.png" alt="Origin Dialga"></span><span class="prep-tx"><b>Adventure Effects &mdash; if you have one:</b> Spacial Rend (Origin Palkia) widens the encounter circle &mdash; 5,000 Stardust + 5 Palkia Candy for 10 minutes. Roar of Time (Origin Dialga) pauses Incense, Lucky Egg, and Star Piece timers &mdash; 5,000 Stardust + 5 Dialga Candy for 6 minutes. Event Incense runs 3 hours, so pausing its timer stretches it further.</span></li>
+            <li class="prep-row"><span class="prep-ic pair"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10246.png" alt="Origin Palkia"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10245.png" alt="Origin Dialga"></span><span class="prep-tx"><b>Adventure Effects &mdash; if you have one:</b> Spacial Rend (Origin Palkia) widens the encounter circle &mdash; 5,000 <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust + 5 <img class="item-ic" src="https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Items/Item_1301.png" alt="Candy"> Palkia Candy for 10 minutes. Roar of Time (Origin Dialga) pauses Incense, Lucky Egg, and Star Piece timers &mdash; 5,000 <span class="sd-ic" role="img" aria-label="Stardust"></span> Stardust + 5 <img class="item-ic" src="https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Items/Item_1301.png" alt="Candy"> Dialga Candy for 6 minutes. Event Incense runs 3 hours, so pausing its timer stretches it further.</span></li>
             <li class="prep-row"><span class="prep-ic"><span class="prep-chip">Campfire</span></span><span class="prep-tx"><b>Free Special Research:</b> check in at a Community Ambassador meetup in the Campfire app during play &mdash; one free research each day. The optional $4.99 ticket adds Special Background encounters, an Elite Fast TM, an Elite Charged TM, and a Rocket Radar.</span></li>
           </ul>
         </div>
@@ -2424,17 +2372,6 @@
             }
           });
         });
-      var guideBtn = document.getElementById("guide-btn");
-      var guidePanel = document.getElementById("guide-panel");
-      if (guideBtn && guidePanel) {
-        guideBtn.addEventListener("click", function () {
-          var opening = guidePanel.hidden;
-          guidePanel.hidden = !opening;
-          guideBtn.setAttribute("aria-expanded", opening ? "true" : "false");
-          guideBtn.textContent = opening ? "\uD83D\uDCD6 Beginner Guide \u2014 tap to hide \u25B2" : "\uD83D\uDCD6 Beginner Guide \u2014 how to play every day \u25BC";
-          if (opening) guidePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
       // Raid counters: each "Bring these to the raid" expands its counter sprites.
       document.querySelectorAll(".ti-counters-btn").forEach(function (btn) {
         var panel = btn.nextElementSibling;
@@ -2667,9 +2604,9 @@
     <script>
       /* ================= TABS =================
          Five doors in the tab bar: News | Today | Raids | PvP | More.
-         News is the home panel — the app opens on it (Sheaya's call,
-         Nov 28: Brandon and Donovan browse the news; the plan lives
-         one tap away on Today). The More panel links onward to
+         Today is the home panel — the app opens on it (Sheaya's call,
+         Dec 6, 2026, superseding Nov 28: the day in time order comes
+         first; News is one tap away). The More panel links onward to
          Upcoming, Poké Prep, Trade Board, Vivillon and Search
          Strings. All ten panels stay in the DOM (display:none when
          inactive) so the Trade Board, raid party builder,
@@ -2683,7 +2620,7 @@
                      upcoming: "more", pokeprep: "more", tradeboard: "more",
                      vivillon: "more", searchstrings: "more" };
         function showTab(name) {
-          if (TABS.indexOf(name) === -1) name = "news";
+          if (TABS.indexOf(name) === -1) name = "today";
           TABS.forEach(function (t) {
             var panel = document.getElementById("panel-" + t);
             if (panel) panel.hidden = (t !== name);
@@ -2704,7 +2641,7 @@
         window.addEventListener("hashchange", function () {
           showTab(window.location.hash.replace("#", ""));
         });
-        showTab(window.location.hash.replace("#", "") || "news");
+        showTab(window.location.hash.replace("#", "") || "today");
       })();
     </script>
   </body>
